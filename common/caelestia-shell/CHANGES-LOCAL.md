@@ -30,6 +30,11 @@ update**.
   no change to `handleHover` is needed.
 - `modules/bar/popouts/Content.qml` — a `Popout` registering the
   `caffeine` name against `CustomCaffeine`.
+- `modules/Shortcuts.qml` — a `launcherToggle` `CustomShortcut` after
+  `launcherInterrupt`. Upstream's `launcher` toggles on release, which a
+  `hyprctl dispatch global` never sends, so keybinds that go through
+  `shell-action.sh` could not open the launcher. This toggles the same
+  `ShellState` flag on press.
 
 The entries themselves are turned on in `common/caelestia/shell.json`.
 Listing `bar.entries` replaces the default list outright, so that file

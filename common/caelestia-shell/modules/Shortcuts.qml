@@ -82,6 +82,24 @@ Scope {
         onPressed: root.launcherInterrupted = true
     }
 
+    // Local addition (not upstream caelestia) -- see CHANGES-LOCAL.md.
+    // "launcher" above toggles on key *release*, so that tapping Super on
+    // its own opens the launcher and a chord like Super+T does not. A bind
+    // that runs `hyprctl dispatch global` only ever sends the press, so it
+    // can never fire. This one toggles on press, for a deliberate chord such
+    // as Super+Space going through shell-action.sh. Same state the bar's OS
+    // icon toggles, so it is the same menu.
+    // qmllint disable unresolved-type
+    CustomShortcut {
+        // qmllint enable unresolved-type
+        name: "launcherToggle"
+        description: "Toggle launcher (on press)"
+        onPressed: {
+            const screenState = ShellState.forActive();
+            screenState.launcher = !screenState.launcher;
+        }
+    }
+
     // qmllint disable unresolved-type
     CustomShortcut {
         // qmllint enable unresolved-type

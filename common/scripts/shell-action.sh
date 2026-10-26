@@ -45,7 +45,9 @@ brightness() {
 case "$bar" in
     caelestia)
         case "$action" in
-            launcher) dispatch_global "caelestia:launcher" ;;
+            # launcherToggle, not launcher: upstream's toggles on key release,
+            # which a dispatched global never sends. See CHANGES-LOCAL.md.
+            launcher) dispatch_global "caelestia:launcherToggle" ;;
             overview) dispatch_global "caelestia:showall" ;;    # no true workspace overview
             dnd)      dispatch_global "caelestia:utilities" ;;  # DND toggle lives in this panel
             # Through caelestia rather than brightnessctl directly: its
