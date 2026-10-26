@@ -283,7 +283,16 @@
     # /proc/driver/nvidia/gpus/*/power says "Not supported"), so it draws
     # power at idle. "integrated" removes it from the PCI bus at boot: best
     # battery life, no prime-run. Either way a reboot applies the switch.
-    barbatos_gpu_mode: hybrid
+    #
+    # integrated, because the laptop is used for development and office work
+    # and nothing wants the dGPU. It also stops a suspend failure that hybrid
+    # cannot avoid: Hyprland keeps /dev/nvidia0 open, so the sleep hook's PCI
+    # removal of the card hung inside the driver, the kernel could not freeze
+    # the hook, and the suspend was aborted -- the first one ever attempted
+    # failed twice. With the card gone from the bus at boot there is nothing
+    # to hold open and no hook to run. Every display output, docked ones
+    # included, belongs to the Intel GPU, so no screen depends on the card.
+    barbatos_gpu_mode: integrated
 
     # Kernel command line additions for a quiet boot. Without them the
     # kernel and systemd narrate the whole boot on the console, fourteen

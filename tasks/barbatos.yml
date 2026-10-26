@@ -10,10 +10,12 @@
 
 # ── NVIDIA 940MX: legacy 580xx driver, EnvyControl mode ──────────────
 #
-# Suspend is handled by a system-sleep hook that yanks the dGPU off the PCI
-# bus before sleep and rescans after. The nvidia-suspend/resume/hibernate
-# services and PreserveVideoMemoryAllocations=1 were the earlier approach and
-# froze the machine on wake; keep them off.
+# In hybrid mode, suspend is handled by a system-sleep hook that yanks the
+# dGPU off the PCI bus before sleep and rescans after; it only works while
+# nothing has the card open, and Hyprland does (see barbatos_gpu_mode). The
+# nvidia-suspend/resume/hibernate services and
+# PreserveVideoMemoryAllocations=1 were the earlier approach and froze the
+# machine on wake; keep them off. In integrated mode neither is needed.
 - name: NVIDIA 940MX driver configuration
   become: "{{ not running_as_root }}"
   block:
@@ -25,6 +27,10 @@
           options nvidia NVreg_PreserveVideoMemoryAllocations=0
         mode: '0644'
 
+    # Hybrid only. In integrated mode the card is already off the bus, so the
+    # hook has nothing to remove, and its post step would rescan the bus and
+    # reload the nvidia modules for a device that is not there. It is taken
+    # out rather than left to do nothing.
     - name: Install NVIDIA suspend fix (remove GPU from PCI on sleep)
       copy:
         src: "{{ dotfiles_dir }}/barbatos/hypr/nvidia-suspend-fix.sh"
@@ -32,6 +38,13 @@
         mode: '0755'
         owner: root
         group: root
+      when: barbatos_gpu_mode != 'integrated'
+
+    - name: Remove the NVIDIA suspend fix (integrated mode has no GPU to toggle)
+      file:
+        path: /usr/lib/systemd/system-sleep/nvidia-gpu-toggle
+        state: absent
+      when: barbatos_gpu_mode == 'integrated'
 
     - name: Disable the nvidia sleep services (conflict with the PCI toggle hook)
       systemd:

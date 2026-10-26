@@ -43,7 +43,9 @@ and runs it through `sh -c`, so the greeter sends a single quoted element.
 
 Everything that touches `/etc` is in `tasks/barbatos.yml`: NVIDIA 580xx via
 AUR (nvidia-open does not support Maxwell), EnvyControl mode (`barbatos_gpu_mode`:
-`hybrid` keeps prime-run, `integrated` powers the dGPU off — Maxwell has no RTD3),
+`integrated`, the default here, removes the dGPU from the bus at boot — Maxwell has
+no RTD3 — and needs no suspend hook; `hybrid` keeps prime-run but its suspend hook
+cannot work while Hyprland holds the card open),
 fingerprint (python-validity + open-fprintd + PAM), ThinkPad fan control,
 iwd MAC randomisation, sysctl/udev knobs, services and groups, and the boot
 presentation: `barbatos_quiet_boot` is appended to `/etc/kernel/cmdline` and
@@ -55,7 +57,7 @@ TPM keeps rejecting); turn it off before enrolling a TPM2 key.
 ## After the first `make setup`
 
 1. Reboot so the 580xx driver and EnvyControl take effect.
-2. `envycontrol --query` → the configured mode; in `hybrid`: `nvidia-smi` and `prime-run glxinfo | grep renderer` → 940MX.
+2. `envycontrol --query` → `integrated`, and `lspci | grep -i nvidia` prints nothing. Only in `hybrid`: `nvidia-smi` and `prime-run glxinfo | grep renderer` → 940MX.
 3. `fprintd-verify` (a finger is likely still enrolled on the sensor; `fprintd-enroll` otherwise). hyprlock/sddm/polkit use it; set `barbatos_fingerprint_sudo: true` to add sudo/su.
 4. `sudo tailscale up`.
 5. `systemctl suspend` a few times; `journalctl -b -p err | grep -i nvidia` should be empty.
