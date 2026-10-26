@@ -168,6 +168,7 @@
       - ghostty
       - thunar
       - gvfs            # thunar: mount removable drives / USB mass storage via udisks2
+      - gvfs-smb        # thunar: smb:// shares (Arch splits the SMB backend out of gvfs; without it smb:// is an unsupported location)
       - thunar-volman   # thunar: auto-mount on plug-in
       - firefox
       - obsidian
