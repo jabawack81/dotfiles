@@ -1,4 +1,4 @@
-.PHONY: help menu setup dry-run status docs clean sync validate update-nvim clean-nvim backup push-changes git-log view-docs test install-deps caelestia-update caelestia-build caelestia-verify greeter-deploy greeter-logs greeter-status
+.PHONY: wifi help menu setup dry-run status docs clean sync validate update-nvim clean-nvim backup push-changes git-log view-docs test install-deps caelestia-update caelestia-build caelestia-verify greeter-deploy greeter-logs greeter-status
 
 # Ensure bash is used for shell commands (needed for echo -e)
 SHELL := /bin/bash
@@ -81,6 +81,9 @@ menu:
 	@echo -e "  $(GREEN)make greeter-deploy$(RESET)  Install to /etc/greetd, verify, restart greetd"
 	@echo -e "  $(GREEN)make greeter-logs$(RESET)    Why the last login attempt failed"
 	@echo -e "  $(GREEN)make greeter-status$(RESET)  What is deployed, and is it current"
+	@echo ""
+	@echo -e "$(BOLD)Network:$(RESET)"
+	@echo -e "  $(GREEN)make wifi$(RESET)            Scan and connect to a wifi network"
 	@echo ""
 	@echo -e "$(BOLD)Maintenance:$(RESET)"
 	@echo -e "  $(GREEN)make update-nvim$(RESET)     Update neovim plugins"
@@ -187,6 +190,9 @@ greeter-logs:
 
 greeter-status:
 	@$(DOTFILES_DIR)/scripts/greeter.sh status
+
+wifi:
+	@$(DOTFILES_DIR)/common/scripts/wifi.rb
 
 aur-check:
 	@echo -e "$(BOLD)$(BLUE)Scanning for AUR supply-chain indicators...$(RESET)"

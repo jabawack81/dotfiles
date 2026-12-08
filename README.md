@@ -40,6 +40,7 @@ This will:
 **Security** (via Makefile):
 - `make aur-check` - Scan for AUR supply-chain compromise indicators
 - `make aur-check LIST=names.txt` - Also match installed AUR packages against a name list
+- `make wifi` - Scan and connect to a wifi network (NetworkManager)
 
 See [docs/AUR_SUPPLY_CHAIN.md](docs/AUR_SUPPLY_CHAIN.md) for what it checks and why.
 
