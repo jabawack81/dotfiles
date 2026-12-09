@@ -15,6 +15,13 @@ Follow the boyscout rule: when editing a file, improve nearby code you touch —
 # Scripting Default — Ruby over Python
 For one-off scripts, throwaway tools, inline shell helpers, JSON/CSV munging, log parsers, and any ad-hoc `-e`/`-c`/heredoc scripting: **default to Ruby, not Python**. Ruby is my daily driver — defaulting to Python creates friction every time I want to read or modify what you wrote. Use `jq` for pure JSON queries when it's the cleaner tool. Stick with the language already canonical in the project (e.g. an existing Python toolchain) — this rule is about defaults for *new* ad-hoc work, not retrofitting working code.
 
+# Proper Tools Over Shortcuts (especially Infrastructure / IaC)
+Use the canonical tool for each system — never improvise a workaround that gets the job done "close enough".
+- **Never hand-mutate infrastructure and then make the tooling catch up.** The tool of record makes the change. Don't `docker rm`/`docker` directly when Kamal manages the app; don't hit a provider's REST API (Cloudflare, DNS, etc.) when Terraform manages that resource; don't edit live state by hand when there's a declarative source. Change the declaration, then let the tool apply it.
+- **If the proper tool is missing, STOP and tell me to install it.** Do not route around it with curl/API calls, raw docker, manual file edits, or a different tool that happens to be lying around. Ask; I'll install it (I have sudo).
+- **Treat stale state as a hazard.** Before `terraform apply` (or any apply against state that may be old), run `plan`/`init` and read the ENTIRE plan with me — expect and surface drift. Reconcile only the intended resource (e.g. `terraform state rm` for something already removed out-of-band), never a blind apply that "fixes" unrelated resources.
+- This applies beyond IaC: use the project's real CLI/Make targets/migration tools rather than poking the underlying system directly.
+
 # Security
 Always be conscious of security risks. Use the elite-security-auditor agent to review code we edited, to ensure we didn't introduce any security vulnerabilities and to patch any existing ones found in the files we touched (boyscout rule).
 
