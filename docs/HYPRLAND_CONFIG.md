@@ -1391,6 +1391,7 @@ animation = global, 1, 2, linear
 | Super+1-9       | Switch workspace  |
 | Super+Shift+1-9 | Move to workspace |
 | Super+T         | Float/tile        |
+| Super+O         | Float + pin       |
 | Super+Ctrl+L    | Lock screen       |
 
 ---

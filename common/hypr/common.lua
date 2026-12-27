@@ -165,6 +165,19 @@ hl.bind(mainMod .. " + M",         hl.dsp.exit(),                              D
 hl.bind(mainMod .. " + P",         hl.dsp.window.pseudo(),                     D "Pseudotile (dwindle)")
 hl.bind(mainMod .. " + Return",    hl.dsp.exec_cmd(M.terminal),                D "Terminal")               -- was Super+Q
 hl.bind(mainMod .. " + T",         hl.dsp.window.float({ action = "toggle" }), D "Toggle floating")        -- was Super+V
+-- Pop out: float + pin so the window follows you across workspaces; press again to tile it back.
+-- (pin only works on floating windows, so float first and unpin before unfloating.)
+hl.bind(mainMod .. " + O", function()
+    local win = hl.get_active_window()
+    if not win then return end
+    if win.pinned then
+        hl.dispatch(hl.dsp.window.pin({ action = "toggle" }))
+        hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
+    else
+        if not win.floating then hl.dispatch(hl.dsp.window.float({ action = "toggle" })) end
+        hl.dispatch(hl.dsp.window.pin({ action = "toggle" }))
+    end
+end, D "Pop out (float + pin)")
 hl.bind(mainMod .. " + CTRL + L",  hl.dsp.exec_cmd("hyprlock"),                D "Lock screen")            -- Super+L left free
 -- App launcher: Super+Space opens quickshell:omni (see global binds below).
 
