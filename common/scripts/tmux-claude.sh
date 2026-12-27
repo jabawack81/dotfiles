@@ -52,12 +52,13 @@ tmux_enter() {
 
 # Print "id<TAB>title<TAB>date" for each Claude session of this directory,
 # newest first. Claude stores transcripts under ~/.claude/projects/ in a
-# folder named after the path with / and . turned into -. The title is the
+# folder named after the path with every character that is not a letter or
+# digit (/ . _ space ...) turned into -. The title is the
 # last /rename (custom-title), else Claude's auto title (ai-title). This
 # reads Claude's internal transcript format, so it may need updating when
 # Claude Code changes it.
 list_sessions() {
-    local dir="$HOME/.claude/projects/$(pwd -P | sed 's#[/.]#-#g')"
+    local dir="$HOME/.claude/projects/$(pwd -P | sed 's#[^A-Za-z0-9]#-#g')"
     [[ -d "$dir" ]] || return 0
 
     local f title
