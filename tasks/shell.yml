@@ -237,8 +237,13 @@
             *) export PATH="$PNPM_HOME:$PATH" ;;
           esac
 
+    # The rewrite goes through a temp file. Creating that file with the right
+    # mode first stops the redirect making it with the umask default, which
+    # put .zshrc back to 0664 and made "Ensure .zshrc exists" report a change
+    # on every run. install -m works on both GNU and BSD/macOS.
     - name: Remove duplicate oh-my-zsh update mode lines
       shell: |
+        install -m 0644 /dev/null {{ ansible_facts['env'].HOME }}/.zshrc.tmp
         awk '/^zstyle .:omz:update. mode reminder/ && !seen {print; seen=1; next} /^zstyle .:omz:update. mode reminder/ {next} {print}' {{ ansible_facts['env'].HOME }}/.zshrc > {{ ansible_facts['env'].HOME }}/.zshrc.tmp
         mv {{ ansible_facts['env'].HOME }}/.zshrc.tmp {{ ansible_facts['env'].HOME }}/.zshrc
       changed_when: false
