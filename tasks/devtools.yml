@@ -147,7 +147,7 @@
     - name: Set Git user name
       git_config:
         name: user.name
-        value: "{{ git_user_name | default('Paolo Fabbri') }}"
+        value: "{{ git_user_name if (not is_server_machine and git_user_name is defined) else 'Paolo Fabbri' }}"
         scope: global
 
     - name: Set Git user email
@@ -261,7 +261,11 @@
         content: |
           {{ git_user_email if not is_personal_machine else 'jabawack81@gmail.com' }} {{ ssh_signing_key }}
         mode: '0644'
-      when: ssh_signing_key is defined
+      # Servers get this file from the local-key task below; writing the
+      # 1Password identity here first would only be overwritten.
+      when:
+        - ssh_signing_key is defined
+        - not is_server_machine
 
     - name: Point git at the allowed signers file
       git_config:
