@@ -45,7 +45,7 @@ Item {
             return offMonitorColour;
         if (focused || isOccupied || Config.bar.workspaces.occupiedBg)
             return Colours.palette.m3onSurface;
-        return Colours.layer(Colours.palette.m3outlineVariant, 2);
+        return Colours.palette.m3outline;
     }
 
     function updateShape(): void {
@@ -141,6 +141,8 @@ Item {
             color: root.fgColour
             verticalAlignment: Qt.AlignVCenter
             font.family: Tokens.font.workspaces
+            font.bold: true
+            font.pointSize: Tokens.font.body.medium.pointSize
         }
     }
 

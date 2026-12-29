@@ -35,6 +35,12 @@ update**.
   `hyprctl dispatch global` never sends, so keybinds that go through
   `shell-action.sh` could not open the launcher. This toggles the same
   `ShellState` flag on press.
+- `modules/bar/components/workspaces/Workspace.qml` — `font.bold: true` and
+  `font.pointSize` (body medium, one step up from the default small) on the
+  `textComponent`, so the workspace numbers (`displayType: "text"` in
+  `shell.json`) are readable. Upstream has no config option for either.
+  Same file: `fgColour` uses `m3outline` for empty workspaces (upstream
+  `m3outlineVariant` layered down, which is nearly invisible).
 
 The entries themselves are turned on in `common/caelestia/shell.json`.
 Listing `bar.entries` replaces the default list outright, so that file

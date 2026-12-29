@@ -4,6 +4,12 @@
     },
     "bar": {
         "persistent": true,
+        "workspaces": {
+            "displayType": "text",
+            "label": "",
+            "occupiedLabel": "",
+            "activeLabel": ""
+        },
         "entries": [
             {
                 "id": "logo",
