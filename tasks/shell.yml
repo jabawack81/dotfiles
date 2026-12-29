@@ -67,6 +67,8 @@
 - name: Install zsh-syntax-highlighting plugin
   git:
     repo: https://github.com/zsh-users/zsh-syntax-highlighting.git
+    # Pinned to the commit already installed (8 past 0.8.0); bump on purpose.
+    version: e6683f20e5c38d3e5447f45845d04ddda75d0f23
     dest: "{{ oh_my_zsh_dir }}/custom/plugins/zsh-syntax-highlighting"
   become: "{{ running_as_root }}"
   become_user: "{{ target_user if running_as_root else omit }}"
@@ -74,6 +76,8 @@
 - name: Install zsh-autosuggestions plugin
   git:
     repo: https://github.com/zsh-users/zsh-autosuggestions
+    # Pinned to the commit already installed (6 past v0.7.1); bump on purpose.
+    version: 85919cd1ffa7d2d5412f6d3fe437ebdbeeec4fc5
     dest: "{{ oh_my_zsh_dir }}/custom/plugins/zsh-autosuggestions"
   become: "{{ running_as_root }}"
   become_user: "{{ target_user if running_as_root else omit }}"
